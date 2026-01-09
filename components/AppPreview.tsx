@@ -7,37 +7,30 @@ interface AppPreviewProps {
 }
 
 const AppPreview: React.FC<AppPreviewProps> = ({ htmlCode, title }) => {
-  if (!htmlCode) {
-    return (
-      <div className="flex-1 flex flex-col items-center justify-center text-slate-500 bg-slate-950 p-12 text-center">
-        <div className="w-24 h-24 mb-6 relative">
-          <div className="absolute inset-0 bg-indigo-500/10 rounded-full animate-ping"></div>
-          <div className="relative z-10 w-full h-full bg-slate-900 rounded-full flex items-center justify-center border border-slate-800">
-            <i className="fas fa-code text-4xl text-indigo-400"></i>
-          </div>
-        </div>
-        <h2 className="text-2xl font-semibold text-slate-200 mb-2">Ready to Preview</h2>
-        <p className="max-w-md">Your generated app will appear here instantly. Describe what you want to build below.</p>
-      </div>
-    );
-  }
+  if (!htmlCode) return null;
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-950 overflow-hidden relative">
-      <div className="h-12 bg-slate-900 border-b border-slate-800 flex items-center px-4 justify-between shrink-0">
-        <div className="flex items-center gap-4">
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
+    <div className="flex-1 flex flex-col bg-[#020617] overflow-hidden relative">
+      <div className="h-12 bg-slate-900/40 backdrop-blur-xl border-b border-white/5 flex items-center px-6 justify-between shrink-0 z-20">
+        <div className="flex items-center gap-6">
+          <div className="flex gap-2">
+            <div className="w-2.5 h-2.5 rounded-full bg-white/5 border border-white/10"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-white/5 border border-white/10"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-white/5 border border-white/10"></div>
           </div>
-          <span className="text-xs font-medium text-slate-400 font-mono tracking-tight">{title}.html</span>
+          <div className="flex items-center gap-2 px-3 py-1 bg-white/5 rounded-lg border border-white/5">
+             <i className="fas fa-atom text-[10px] text-indigo-400"></i>
+             <span className="text-[10px] font-black text-slate-300 font-mono tracking-tight uppercase">{title}.planet</span>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Live Preview</div>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></div>
+            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Neural Stream</span>
+          </div>
         </div>
       </div>
-      <div className="flex-1 bg-white relative">
+      <div className="flex-1 bg-white overflow-hidden m-4 rounded-2xl shadow-2xl border border-white/5">
         <iframe 
           title={title}
           srcDoc={htmlCode}

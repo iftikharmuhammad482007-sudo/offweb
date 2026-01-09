@@ -1,28 +1,27 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
-
 export const generateAppCode = async (prompt: string, currentCode?: string) => {
+  // Initialize with the environment-provided API key
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const model = 'gemini-3-pro-preview';
   
   const systemInstruction = `
-    You are 'Apper', a world-class expert frontend developer and AI assistant.
-    Your goal is to build fully functional, beautiful, and standalone single-file HTML applications based on user prompts.
+    You are 'Apper', the core AI of Planet OS. 
+    Your mission is to manifest high-performance, beautiful, single-file HTML5 applications.
     
     Guidelines:
-    1. Output MUST be a complete, valid HTML5 file.
-    2. Include all necessary CSS (prefer Tailwind via CDN) and JavaScript within the same file.
-    3. Make apps responsive, accessible, and visually stunning.
-    4. If the user asks for changes to existing code, apply them precisely while maintaining the rest of the functionality.
-    5. Use modern libraries if needed (e.g., Chart.js, Lucide Icons, etc.) via CDN.
-    6. Ensure the UI looks professional with good spacing, colors, and typography.
-    7. No placeholders - provide a real, working app.
+    1. Output MUST be a standalone HTML5 file with all CSS and JS included.
+    2. Use Tailwind CSS (CDN) for all styling.
+    3. Use Lucide or FontAwesome (CDN) for icons.
+    4. Ensure responsive design and high-end UI/UX (cosmic/dark theme preferred unless specified).
+    5. If modifying existing code, maintain all functionality while applying requested changes.
+    6. Always return valid JSON.
   `;
 
   const contents = currentCode 
-    ? `Current App Code: \n\n${currentCode}\n\nUser's requested changes: ${prompt}`
-    : `Build a new app with this prompt: ${prompt}`;
+    ? `Current Code Context:\n${currentCode}\n\nUser Change Request: ${prompt}`
+    : `Manifest a new application from this vision: ${prompt}`;
 
   try {
     const response = await ai.models.generateContent({
@@ -34,11 +33,16 @@ export const generateAppCode = async (prompt: string, currentCode?: string) => {
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            title: { type: Type.STRING, description: "A catchy title for the app" },
-            htmlCode: { type: Type.STRING, description: "The full standalone HTML code" },
-            explanation: { type: Type.STRING, description: "Briefly explain what you built" }
+            title: { type: Type.STRING, description: "A creative title for the manifestation" },
+            htmlCode: { type: Type.STRING, description: "The complete HTML5 source code" },
+            explanation: { type: Type.STRING, description: "Technical summary of what was built" },
+            logs: { 
+              type: Type.ARRAY, 
+              items: { type: Type.STRING },
+              description: "3-4 technical steps performed during construction"
+            }
           },
-          required: ["title", "htmlCode"]
+          required: ["title", "htmlCode", "logs"]
         }
       }
     });
@@ -46,7 +50,7 @@ export const generateAppCode = async (prompt: string, currentCode?: string) => {
     const result = JSON.parse(response.text || '{}');
     return result;
   } catch (error) {
-    console.error("Gemini Generation Error:", error);
-    throw new Error("Failed to generate app. Please try again.");
+    console.error("Planet OS Core Error:", error);
+    throw new Error("Manifestation interrupted. Ensure your API_KEY is correctly configured in Netlify environment variables.");
   }
 };
